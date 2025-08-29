@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ejemplo de Página</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        nav {
+            margin-bottom: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #000;
+        }
+        .highlight {
+            background-color: yellow;
+            padding: 10px;
+        }
+        h2 {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        /* Opcional: estilos para separar las secciones */
+        .section {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bienvenidos</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#estudiantes">Estudiantes</a>
+        <a href="#administradores">Administradores</a>
+        <a href="#acerca">Acerca de</a>
+    </nav>
+
+    <!-- Sección Home -->
+    <div id="home" class="section highlight">
+        <p>Al trabajar la página vamos a tener el siguiente información</p>
+        <div class="step">
+            <strong>1.</strong> Presionar en HOME, nos vamos a la página principal, con la información de nuestra página.
+        </div>
+        <div class="step">
+            <strong>2.</strong> Al presionar en Estudiantes y Administradores, vamos a mostrar una tabla con el listado de estudiantes o administradores.
+        </div>
+    </div>
+
+    <!-- Sección Estudiantes -->
+    <div id="estudiantes" class="section" style="display:none;">
+        <h2>Listado de Estudiantes</h2>
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Curso</th>
+            </tr>
+            <tr>
+                <td>Juan Pérez</td>
+                <td>20</td>
+                <td>Ingeniería</td>
+            </tr>
+            <tr>
+                <td>María Gómez</td>
+                <td>22</td>
+                <td>Derecho</td>
+            </tr>
+            <tr>
+                <td>Carlos López</td>
+                <td>19</td>
+                <td>Medicina</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Sección Administradores -->
+    <div id="administradores" class="section" style="display:none;">
+        <h2>Listado de Administradores</h2>
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Departamento</th>
+            </tr>
+            <tr>
+                <td>Ana Torres</td>
+                <td>Recursos Humanos</td>
+            </tr>
+            <tr>
+                <td>Luis Martínez</td>
+                <td>Finanzas</td>
+            </tr>
+            <tr>
+                <td>Sofia Ríos</td>
+                <td>Informática</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Sección Acerca de -->
+    <div id="acerca" class="section" style="display:none;">
+        <h2>Acerca de</h2>
+        <p>Esta es una página de ejemplo creada con Django que muestra diferentes secciones al hacer clic en los enlaces del menú.</p>
+    </div>
+
+    <script>
+        // JavaScript para mostrar u ocultar secciones
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href').substring(1);
+                document.querySelectorAll('.section').forEach(sec => {
+                    sec.style.display = 'none';
+                });
+                document.getElementById(target).style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
