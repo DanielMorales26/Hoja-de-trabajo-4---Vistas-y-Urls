@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+env/
+
+# Base de datos
+db.sqlite3
+
+# Archivos de configuración sensibles
+.env
+.env.*
+
+# Archivos estáticos y media
+/staticfiles/
+/media/
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Otros archivos
+.DS_Store
